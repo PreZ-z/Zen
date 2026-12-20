@@ -5,6 +5,7 @@ getgenv().ZenithLoader = true
 local GAMES = {
     ["13772394625"] = "bladeball.lua",
     ["142823291"]   = "mm2z.lua",
+    ["80469437126309"] = "mm2z.lua",
     ["920587237"]   = "adoptme.lua",
     ["109983668079237"] = "sab.lua",
     ["99606176102979"]  = "sab.lua",
