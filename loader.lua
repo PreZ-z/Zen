@@ -2,11 +2,11 @@ getgenv().ZenithLoader = getgenv().ZenithLoader or false
 if getgenv().ZenithLoader then return end
 getgenv().ZenithLoader = true
 
-local GAMES = {
-    ["13772394625"] = "bladeball.lua",
-    ["142823291"]   = "mm2z.lua",
-    ["80469437126309"] = "mm2z.lua",
-    ["920587237"]   = "adoptme.lua",
+local GAMES_BY_PLACE = {
+    ["13772394625"]     = "bladeball.lua",
+    ["142823291"]       = "mm2z.lua",
+    ["80469437126309"]  = "mm2z.lua",
+    ["920587237"]       = "adoptme.lua",
     ["109983668079237"] = "sab.lua",
     ["99606176102979"]  = "sab.lua",
     ["79906538690694"]  = "sab.lua",
@@ -15,9 +15,16 @@ local GAMES = {
     ["8737899170"]      = "ps99.lua",
 }
 
-local scriptName = GAMES[tostring(game.PlaceId)]
+local GAMES_BY_ID = {
+    [66654135] = "mm2z.lua",
+}
+
+local placeId = tostring(game.PlaceId)
+local gameId = tonumber(game.GameId)
+
+local scriptName = GAMES_BY_PLACE[placeId] or GAMES_BY_ID[gameId]
 if not scriptName then
-    warn("[Zenith] Unsupported PlaceId: " .. game.PlaceId)
+    warn("[Zenith] Unsupported place: " .. placeId .. " | gameId: " .. tostring(gameId))
     return
 end
 
